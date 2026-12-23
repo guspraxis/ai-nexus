@@ -1,0 +1,49 @@
+{
+  "name": "@ai-nexus/desktop",
+  "version": "0.2.0",
+  "author": "AI Nexus",
+  "description": "AI Nexus Desktop — Application Windows (.exe) Multi-IA, Graphe AST & Skills",
+  "main": "dist/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "electron .",
+    "package:exe": "node build.mjs && electron-builder --win portable --x64"
+  },
+  "build": {
+    "appId": "com.ainexus.desktop",
+    "productName": "AI Nexus",
+    "electronVersion": "35.7.5",
+    "directories": {
+      "output": "../../release"
+    },
+    "files": [
+      "dist/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../ui/dist",
+        "to": "ui"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "AI-Nexus-Portable.exe"
+    }
+  },
+  "dependencies": {
+    "@ai-nexus/core": "0.1.0"
+  },
+  "devDependencies": {
+    "electron": "^35.1.0",
+    "electron-builder": "^26.0.12",
+    "esbuild": "^0.25.12",
+    "@types/node": "^22.13.0",
+    "typescript": "^5.8.2"
+  }
+}
